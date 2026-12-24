@@ -1,5 +1,7 @@
 ## AI POWERED E-COMMERCE WEBSITE
 
+![Architectural Diagram](Artifacts/images/architectural_diagram.png)
+
 It is an online shopping website where user can search for the products , add to cart ,add the interested items to wishlist and can buy the products. AI features helps user to find the products,and recommend the products based on user previous history and their interest.When compared to traditional system it is more useful because it uses AI tools and recommendation system to recommend products,can ask queries to AI chatbot.The application is developed using react-js for frontend and flask REST API for backend.Gemini/Groq/Nvidia Api is integrated to implement AI Powered features.
 
 The system consist of six main modules:
