@@ -31,6 +31,7 @@ function Navbar() {
       <div className="navbar-actions">
         <Link to="/login">Login</Link>
         <Link to="/cart">Cart</Link>
+        <Link to="/wishlist">Wishlist ❤️</Link>
       </div>
 
     </nav>

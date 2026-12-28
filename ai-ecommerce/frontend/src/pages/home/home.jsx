@@ -1,6 +1,7 @@
 
 import './Home.css'
 import CategoryList from '../../components/products/CategoryList'
+import ProductList from '../../components/products/ProductList'
 
 function Home() {
   return (
@@ -23,6 +24,7 @@ function Home() {
       </section>
 
       <CategoryList />
+  <ProductList />
 
     </main>
   )
