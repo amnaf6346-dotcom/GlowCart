@@ -9,6 +9,7 @@ import ProductDetails from './pages/products/ProductDetails'
 import Products from './pages/products/Products'
 import Login from './pages/auth/Login'
 import Register from './pages/auth/Register'
+import ProtectedRoute from './components/ProtectedRoute'
 
 function Placeholder({ title }) {
   return <h2 style={{ padding: '40px' }}>{title} page coming soon!</h2>
@@ -25,8 +26,9 @@ function App() {
         <Route path="/categories" element={<Placeholder title="Categories" />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/cart" element={<Cart />} />
-        <Route path="/wishlist" element={<Wishlist />} />
+        <Route path="/cart" element={<ProtectedRoute><Cart /></ProtectedRoute>}/>
+
+        <Route path="/wishlist" element={<ProtectedRoute><Wishlist /></ProtectedRoute>}/>
         <Route path="/products/:id" element={<ProductDetails />} />
       </Routes>
 

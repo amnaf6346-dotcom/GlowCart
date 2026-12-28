@@ -1,10 +1,11 @@
-
 from sqlalchemy.orm import Session
-
 from app.models.user import User
-from app.schemas.user import UserCreate
-from app.core.security import hash_password
-
+from app.schemas.user import UserCreate, UserLogin
+from app.core.security import (
+    hash_password,
+    verify_password,
+    create_access_token
+)
 
 def register_user(db: Session, user_data: UserCreate):
 
@@ -36,3 +37,32 @@ def register_user(db: Session, user_data: UserCreate):
         raise
 
     return new_user
+
+
+def login_user(db: Session, user_data: UserLogin):
+
+    # Find user by email
+    user = db.query(User).filter(
+        User.email == user_data.email
+    ).first()
+
+    # Check whether user exists
+    if not user:
+        raise ValueError("Invalid email or password")
+
+    # Verify password
+    if not verify_password(
+        user_data.password,
+        user.hashed_password
+    ):
+        raise ValueError("Invalid email or password")
+
+    # Create JWT token
+    access_token = create_access_token(
+        data={"sub": str(user.id)}
+    )
+
+    return {
+        "access_token": access_token,
+        "token_type": "bearer"
+    }

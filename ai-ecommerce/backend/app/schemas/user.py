@@ -1,4 +1,3 @@
-
 from pydantic import BaseModel, Field
 
 
@@ -13,9 +12,11 @@ class UserResponse(BaseModel):
     full_name: str
     email: str
 
+    class Config:
+        from_attributes = True
+
+
 class UserLogin(BaseModel):
     email: str
     password: str
 
-    class Config:
-        from_attributes = True
