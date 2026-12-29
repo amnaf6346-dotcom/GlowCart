@@ -3,9 +3,10 @@ import { useState } from 'react'
 import { useCart } from '../../context/CartContext'
 import { useNavigate } from 'react-router-dom'
 import './Checkout.css'
+import { useOrders } from '../../context/OrderContext'
 
 function Checkout() {
-
+  const { addOrder } = useOrders()
   const { cartItems } = useCart()
   const navigate = useNavigate()
 
@@ -33,21 +34,20 @@ function Checkout() {
   }
 
   function handleSubmit(e) {
-    e.preventDefault()
+  e.preventDefault()
 
-    const order = {
-      ...formData,
-      items: cartItems,
-      totalAmount: totalPrice,
-      orderDate: new Date().toLocaleString(),
-      status: 'Placed'
-    }
-
-    navigate('/order-success', {
-      state: { order }
-    })
+  const order = {
+    ...formData,
+    items: cartItems,
+    totalAmount: totalPrice,
+    orderDate: new Date().toLocaleString(),
+    status: 'Placed'
   }
 
+  addOrder(order)
+
+  navigate('/order-success', { state: { order } })
+}
   if (cartItems.length === 0) {
     return (
       <div className="checkout-page">

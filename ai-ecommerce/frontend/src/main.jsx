@@ -8,17 +8,20 @@ import './index.css'
 import { CartProvider } from './context/CartContext'
 import { WishlistProvider } from './context/WishlistContext'
 import { AuthProvider } from './context/AuthContext'
+import { OrderProvider } from './context/OrderContext'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <AuthProvider>
-      <WishlistProvider>
-        <CartProvider>
-          <BrowserRouter>
-            <App />
-          </BrowserRouter>
-        </CartProvider>
-      </WishlistProvider>
+      <OrderProvider>
+        <WishlistProvider>
+          <CartProvider>
+            <BrowserRouter>
+              <App />
+            </BrowserRouter>
+          </CartProvider>
+        </WishlistProvider>
+      </OrderProvider>
     </AuthProvider>
   </StrictMode>,
 )
