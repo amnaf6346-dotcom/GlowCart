@@ -20,17 +20,30 @@ export function OrderProvider({ children }) {
         }
       ]
 
-      localStorage.setItem(
-        'orders',
-        JSON.stringify(updatedOrders)
+      localStorage.setItem('orders', JSON.stringify(updatedOrders))
+
+      return updatedOrders
+    })
+  }
+
+  function cancelOrder(orderId) {
+    setOrders((previousOrders) => {
+      const updatedOrders = previousOrders.map((order) =>
+        order.id === orderId
+          ? { ...order, status: 'Cancelled' }
+          : order
       )
+
+      localStorage.setItem('orders', JSON.stringify(updatedOrders))
 
       return updatedOrders
     })
   }
 
   return (
-    <OrderContext.Provider value={{ orders, addOrder }}>
+    <OrderContext.Provider
+      value={{ orders, addOrder, cancelOrder }}
+    >
       {children}
     </OrderContext.Provider>
   )

@@ -4,16 +4,18 @@ import { useNavigate } from 'react-router-dom'
 import './MyOrders.css'
 
 function MyOrders() {
-  const { orders } = useOrders()
+  const { orders, cancelOrder } = useOrders()
   const navigate = useNavigate()
 
   if (orders.length === 0) {
     return (
       <div className="my-orders">
         <h1>My Orders</h1>
+
         <div className="empty-orders">
           <h2>No orders yet!</h2>
           <p>Your orders will appear here.</p>
+
           <button onClick={() => navigate('/products')}>
             Start Shopping
           </button>
@@ -32,7 +34,9 @@ function MyOrders() {
         {orders.map((order) => (
           <div className="order-card" key={order.id}>
 
+            {/* Order Header */}
             <div className="order-card-header">
+
               <div>
                 <span>ORDER PLACED</span>
                 <p>{order.orderDate}</p>
@@ -46,8 +50,10 @@ function MyOrders() {
               <div className="order-status">
                 <span>{order.status}</span>
               </div>
+
             </div>
 
+            {/* Ordered Products */}
             <div className="order-card-body">
 
               {order.items.map((item) => (
@@ -67,35 +73,67 @@ function MyOrders() {
 
                   <div className="order-item-details">
                     <h3>{item.name}</h3>
+
                     <p>Quantity: {item.quantity}</p>
                     <p>Price: ₹{item.price}</p>
-                    <p>Subtotal: ₹{item.price * item.quantity}</p>
+                    <p>
+                      Subtotal: ₹{item.price * item.quantity}
+                    </p>
+
                     <span>View Product →</span>
                   </div>
+
                 </div>
               ))}
 
             </div>
 
+            {/* Order Footer */}
             <div className="order-card-footer">
+
               <div>
                 <span>Total Amount</span>
                 <h3>₹{order.totalAmount}</h3>
               </div>
 
-              <button
-                onClick={() => navigate('/order-details', {
-                  state: { order }
-                })}
-              >
-                View Order Details
-              </button>
+              <div className="order-actions">
+
+                <button
+                  onClick={() =>
+                    navigate('/order-details', {
+                      state: { order }
+                    })
+                  }
+                >
+                  View Order Details
+                </button>
+
+                {order.status === 'Placed' && (
+                  <button
+                    className="cancel-order-btn"
+                    onClick={() => {
+                      const confirmCancel = window.confirm(
+                        'Are you sure you want to cancel this order?'
+                      )
+
+                      if (confirmCancel) {
+                        cancelOrder(order.id)
+                      }
+                    }}
+                  >
+                    Cancel Order
+                  </button>
+                )}
+
+              </div>
+
             </div>
 
           </div>
         ))}
 
       </div>
+
     </div>
   )
 }

@@ -8,6 +8,13 @@ function OrderDetails() {
 
   const order = state?.order
 
+  const trackingSteps = [
+    'Placed',
+    'Shipped',
+    'Out for Delivery',
+    'Delivered'
+  ]
+
   if (!order) {
     return (
       <div className="order-details">
@@ -19,18 +26,52 @@ function OrderDetails() {
     )
   }
 
+  const currentStep = trackingSteps.indexOf(order.status)
+
   return (
     <div className="order-details">
+
       <h1>Order Details</h1>
 
       <div className="details-card">
+
         <h2>Order #{order.id}</h2>
+
         <p><strong>Order Date:</strong> {order.orderDate}</p>
         <p><strong>Status:</strong> {order.status}</p>
+
+        {order.status === 'Cancelled' ? (
+          <div className="cancelled-message">
+            <h3>Order Cancelled</h3>
+            <p>This order has been cancelled successfully.</p>
+          </div>
+        ) : (
+          <div className="tracking-section">
+            <h3>Order Tracking</h3>
+
+            <div className="tracking-timeline">
+              {trackingSteps.map((step, index) => (
+                <div
+                  className={`tracking-step ${
+                    index <= currentStep ? 'completed' : ''
+                  }`}
+                  key={step}
+                >
+                  <div className="tracking-circle">
+                    {index <= currentStep ? '✓' : index + 1}
+                  </div>
+
+                  <p>{step}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         <hr />
 
         <h3>Delivery Information</h3>
+
         <p>{order.fullName}</p>
         <p>{order.phone}</p>
         <p>{order.email}</p>
@@ -62,6 +103,7 @@ function OrderDetails() {
         <button onClick={() => navigate('/my-orders')}>
           Back to My Orders
         </button>
+
       </div>
     </div>
   )
