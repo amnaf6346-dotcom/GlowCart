@@ -2,8 +2,8 @@
 import { useState } from 'react'
 import { useCart } from '../../context/CartContext'
 import { useNavigate } from 'react-router-dom'
-import './Checkout.css'
 import { useOrders } from '../../context/OrderContext'
+import './Checkout.css'
 
 function Checkout() {
   const { addOrder } = useOrders()
@@ -16,7 +16,8 @@ function Checkout() {
     phone: '',
     address: '',
     city: '',
-    pinCode: ''
+    pinCode: '',
+    paymentMethod: 'Cash on Delivery'
   })
 
   const totalPrice = cartItems.reduce(
@@ -34,20 +35,21 @@ function Checkout() {
   }
 
   function handleSubmit(e) {
-  e.preventDefault()
+    e.preventDefault()
 
-  const order = {
-    ...formData,
-    items: cartItems,
-    totalAmount: totalPrice,
-    orderDate: new Date().toLocaleString(),
-    status: 'Placed'
+    const order = {
+      ...formData,
+      items: cartItems,
+      totalAmount: totalPrice,
+      orderDate: new Date().toLocaleString(),
+      status: 'Placed'
+    }
+
+    addOrder(order)
+
+    navigate('/order-success', { state: { order } })
   }
 
-  addOrder(order)
-
-  navigate('/order-success', { state: { order } })
-}
   if (cartItems.length === 0) {
     return (
       <div className="checkout-page">
@@ -67,6 +69,7 @@ function Checkout() {
 
       <div className="checkout-container">
 
+        {/* Order Summary */}
         <div className="checkout-summary">
 
           <h2>Order Summary</h2>
@@ -90,6 +93,7 @@ function Checkout() {
 
         </div>
 
+        {/* Shipping and Payment */}
         <div className="shipping-details">
 
           <h2>Shipping Details</h2>
@@ -169,6 +173,76 @@ function Checkout() {
                 onChange={handleChange}
                 required
               />
+            </div>
+            
+            <div className="payment-section">
+
+              <h2>Payment Method</h2>
+
+              <label className="payment-option">
+                <input
+                  type="radio"
+                  name="paymentMethod"
+                  value="Cash on Delivery"
+                  checked={formData.paymentMethod === 'Cash on Delivery'}
+                  onChange={handleChange}
+                />
+                <span>Cash on Delivery</span>
+              </label>
+
+              <label className="payment-option">
+                <input
+                  type="radio"
+                  name="paymentMethod"
+                  value="UPI"
+                  checked={formData.paymentMethod === 'UPI'}
+                  onChange={handleChange}
+                />
+                <span>UPI</span>
+              </label>
+
+              <label className="payment-option">
+                <input
+                  type="radio"
+                  name="paymentMethod"
+                  value="Credit / Debit Card"
+                  checked={formData.paymentMethod === 'Credit / Debit Card'}
+                  onChange={handleChange}
+                />
+                <span>Credit / Debit Card</span>
+              </label>
+
+              <label className="payment-option">
+                <input
+                  type="radio"
+                  name="paymentMethod"
+                  value="Net Banking"
+                  checked={formData.paymentMethod === 'Net Banking'}
+                  onChange={handleChange}
+                />
+                <span>Net Banking</span>
+              </label>
+
+              <div className="payment-instructions">
+
+                {formData.paymentMethod === 'Cash on Delivery' && (
+                  <p>Pay for your order when it arrives at your doorstep.</p>
+                )}
+
+                {formData.paymentMethod === 'UPI' && (
+                  <p>You will be able to pay using a UPI payment gateway in the integrated version.</p>
+                )}
+
+                {formData.paymentMethod === 'Credit / Debit Card' && (
+                  <p>Card payments will be handled securely through a payment gateway.</p>
+                )}
+
+                {formData.paymentMethod === 'Net Banking' && (
+                  <p>You will be redirected to your bank through a payment gateway in the integrated version.</p>
+                )}
+
+              </div>
+
             </div>
 
             <button type="submit">

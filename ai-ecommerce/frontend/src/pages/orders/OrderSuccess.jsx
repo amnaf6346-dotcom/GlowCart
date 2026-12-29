@@ -27,6 +27,11 @@ function OrderSuccess() {
     navigate('/products')
   }
 
+  const paymentStatus =
+    order.paymentMethod === 'Cash on Delivery'
+      ? 'Pay on Delivery'
+      : 'Pending'
+
   return (
     <div className="order-success-page">
 
@@ -74,6 +79,22 @@ function OrderSuccess() {
           <p>
             <strong>Status:</strong> {order.status}
           </p>
+
+          <hr />
+
+          <div className="success-payment">
+
+            <h3>Payment Information</h3>
+
+            <p>
+              <strong>Payment Method:</strong> {order.paymentMethod}
+            </p>
+
+            <p>
+              <strong>Payment Status:</strong> {paymentStatus}
+            </p>
+
+          </div>
 
           <h3>Total Amount: ₹{order.totalAmount}</h3>
 

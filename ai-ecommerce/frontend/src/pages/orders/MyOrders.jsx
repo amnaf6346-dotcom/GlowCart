@@ -91,9 +91,24 @@ function MyOrders() {
             {/* Order Footer */}
             <div className="order-card-footer">
 
-              <div>
+              <div className="order-payment-info">
+
                 <span>Total Amount</span>
-                <h3>₹{order.totalAmount}</h3>
+                <h3> ₹{order.totalAmount}</h3>
+
+                <p>
+                  <strong>Payment Method:</strong> {order.paymentMethod}
+                </p>
+
+                <p>
+                  <strong>Payment Status:</strong>{' '}
+                  {order.status === 'Cancelled'
+                    ? 'Cancelled'
+                    : order.paymentMethod === 'Cash on Delivery'
+                      ? 'Pay on Delivery'
+                      : 'Pending'}
+                </p>
+
               </div>
 
               <div className="order-actions">

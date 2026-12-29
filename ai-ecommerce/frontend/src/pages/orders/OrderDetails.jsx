@@ -9,7 +9,7 @@ function OrderDetails() {
   const order = state?.order
 
   const trackingSteps = [
-    'Placed',
+    'Placed', 
     'Shipped',
     'Out for Delivery',
     'Delivered'
@@ -71,6 +71,21 @@ function OrderDetails() {
         <hr />
 
         <h3>Delivery Information</h3>
+
+        <hr />
+
+        <h3>Payment Information</h3>
+
+        <p>
+          <strong>Payment Method:</strong> {order.paymentMethod}
+        </p>
+
+        <p>
+          <strong>Payment Status:</strong>{' '}
+          {order.paymentMethod === 'Cash on Delivery'
+            ? 'Pay on Delivery'
+            : 'Pending'}
+        </p>
 
         <p>{order.fullName}</p>
         <p>{order.phone}</p>

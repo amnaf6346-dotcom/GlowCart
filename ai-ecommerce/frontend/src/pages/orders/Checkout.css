@@ -85,3 +85,48 @@
     grid-template-columns: 1fr;
   }
 }
+.payment-section {
+  margin-top: 30px;
+}
+
+.payment-section h2 {
+  margin-bottom: 15px;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.payment-option:hover {
+  border-color: #c04c87;
+}
+
+.payment-option:has(input:checked) {
+  border-color: #c04c87;
+  background: #fff5fa;
+}
+
+.payment-option input {
+  accent-color: #c04c87;
+  width: 16px;
+  height: 16px;
+}
+
+.payment-instructions {
+  background: #fff5fa;
+  border: 1px solid #f0c6dc;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 15px;
+  color: #7b3c60;
+  font-size: 14px;
+  line-height: 1.6;
+}

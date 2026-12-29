@@ -210,3 +210,13 @@
     flex-wrap: wrap;
   }
 }
+
+.order-payment-info {
+  line-height: 1.7;
+}
+
+.order-payment-info p {
+  font-size: 14px;
+  color: #666;
+  margin: 4px 0;
+}

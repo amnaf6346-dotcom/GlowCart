@@ -22,10 +22,11 @@ def register_user(db: Session, user_data: UserCreate):
 
     # Create new user
     new_user = User(
-        full_name=user_data.full_name,
-        email=user_data.email,
-        hashed_password=hashed_password
-    )
+    full_name=user_data.full_name,
+    email=user_data.email,
+    hashed_password=hashed_password,
+    role="user"
+)
 
     # Save user in database
     try:
