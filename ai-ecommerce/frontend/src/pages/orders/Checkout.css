@@ -1,0 +1,87 @@
+
+.checkout-page {
+  padding: 40px 6%;
+  min-height: 70vh;
+}
+
+.checkout-page h1 {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.checkout-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: start;
+}
+
+.checkout-summary,
+.shipping-details {
+  padding: 25px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: white;
+}
+
+.checkout-item {
+  display: flex;
+  gap: 20px;
+  padding: 15px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.checkout-item img {
+  width: 90px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.checkout-item h3 {
+  margin: 0 0 8px;
+}
+
+.checkout-item p {
+  margin: 5px 0;
+}
+
+.shipping-details .form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.shipping-details label {
+  margin-bottom: 7px;
+  font-weight: 600;
+}
+
+.shipping-details input,
+.shipping-details textarea {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.shipping-details textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.shipping-details button,
+.checkout-page button {
+  padding: 12px 25px;
+  background: #222;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .checkout-container {
+    grid-template-columns: 1fr;
+  }
+}

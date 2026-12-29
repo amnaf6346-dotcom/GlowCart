@@ -1,8 +1,9 @@
-
+import { useNavigate } from 'react-router-dom'
 import { useCart } from '../../context/CartContext'
 import './Cart.css'
 
 function Cart() {
+  const navigate = useNavigate()
   const { cartItems, setCartItems } = useCart()
 
   const totalPrice = cartItems.reduce(
@@ -58,7 +59,7 @@ function Cart() {
           ))}
 
           <h2>Total: ₹{totalPrice}</h2>
-          <button>Proceed to Checkout</button>
+          <button onClick={() => navigate('/checkout')}>Proceed to Checkout</button>
         </>
       )}
     </div>

@@ -10,6 +10,8 @@ import Products from './pages/products/Products'
 import Login from './pages/auth/Login'
 import Register from './pages/auth/Register'
 import ProtectedRoute from './components/ProtectedRoute'
+import Checkout from './pages/orders/Checkout'
+import OrderSuccess from './pages/orders/OrderSuccess'
 
 function Placeholder({ title }) {
   return <h2 style={{ padding: '40px' }}>{title} page coming soon!</h2>
@@ -30,6 +32,8 @@ function App() {
 
         <Route path="/wishlist" element={<ProtectedRoute><Wishlist /></ProtectedRoute>}/>
         <Route path="/products/:id" element={<ProductDetails />} />
+        <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>}/>
+        <Route path="/order-success"element={<ProtectedRoute><OrderSuccess /></ProtectedRoute>}/>
       </Routes>
 
       <Footer />
