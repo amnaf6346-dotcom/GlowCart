@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 from passlib.context import CryptContext
 
 from fastapi import Depends, HTTPException, status
-from fastapi.security import OAuth2PasswordBearer
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 
 from app.database.database import get_db
@@ -69,17 +69,17 @@ def create_access_token(data: dict):
     return encoded_jwt
 
 
-# OAuth2 token configuration
-oauth2_scheme = OAuth2PasswordBearer(
-    tokenUrl="/auth/login"
-)
+# HTTP Bearer token configuration
+bearer_scheme = HTTPBearer()
 
 
 # Get currently authenticated user
 def get_current_user(
-    token: str = Depends(oauth2_scheme),
+    credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme),
     db: Session = Depends(get_db)
 ):
+    token = credentials.credentials
+
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="Could not validate credentials",
@@ -113,6 +113,7 @@ def get_current_user(
     return user
 
 
+# Check admin authorization
 def get_current_admin(
     current_user: User = Depends(get_current_user)
 ):

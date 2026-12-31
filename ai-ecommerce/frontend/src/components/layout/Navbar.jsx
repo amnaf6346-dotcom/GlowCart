@@ -35,8 +35,14 @@ function Navbar() {
         <button type="button">Search</button>
       </div>
 
+      
+
+
       {/* User actions */}
       <div className="navbar-actions">
+
+        <Link to="/cart">Cart</Link>
+        <Link to="/wishlist">Wishlist ❤️</Link>
 
         {isAuthenticated ? (
           <>
@@ -52,9 +58,6 @@ function Navbar() {
             <Link to="/register">Register</Link>
           </>
         )}
-
-        <Link to="/cart">Cart</Link>
-        <Link to="/wishlist">Wishlist ❤️</Link>
 
       </div>
 
